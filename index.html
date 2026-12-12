@@ -4,16 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rate My Outfits 👕</title>
+<meta name="theme-color" content="#1d0e16">
 <meta name="description" content="Help your brother pick his new style: rate 21 outfits from best to worst.">
 <style>
   :root{
-    --bg:#f6f3ee; --card:#ffffff; --ink:#1f1d1a; --muted:#6f6a62; --line:#e6e0d6;
-    --accent:#2f4b3a; --accent-soft:#e3ece5;
-    --t1:#ff7a45; --t2:#3fa66b; --t3:#c9a227; --t4:#d64545;
+    --bg:#1d0e16; --card:#2a1520; --ink:#f9e8ef; --muted:#c79fb1; --line:#46243a;
+    --accent:#d4648c; --accent-soft:#3a1b2b;
+    --t1:#e0507c; --t2:#a8619f; --t3:#c08368; --t4:#5e2c42;
     --radius:16px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+  html,body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#4a1d33 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
   img{display:block;max-width:100%}
   .wrap{max-width:980px;margin:0 auto;padding:0 16px}
   button{font:inherit;cursor:pointer}
@@ -21,40 +22,40 @@
   /* Welcome */
   .hero{padding:48px 0 28px;text-align:center}
   .hero .wave{font-size:48px;line-height:1}
-  .hero h1{font-size:clamp(28px,6vw,42px);margin:12px 0 8px;letter-spacing:-.02em}
+  .hero h1{font-family:Georgia,'Times New Roman',serif;font-weight:600;font-size:clamp(30px,6.5vw,46px);margin:12px 0 8px;letter-spacing:-.01em;color:#ffd6e5}
   .hero p.lead{font-size:18px;color:var(--muted);max-width:620px;margin:0 auto}
-  .story{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:24px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
-  .story h2{margin:0 0 10px;font-size:20px}
+  .story{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:24px 0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .story h2{margin:0 0 10px;font-size:22px;font-family:Georgia,'Times New Roman',serif;color:#ffd6e5}
   .story p{margin:0 0 10px}
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
   .step{background:var(--accent-soft);border-radius:12px;padding:14px}
-  .step b{display:block;font-size:15px;margin-bottom:2px}
-  .step span{font-size:14px;color:#3d4a42}
+  .step b{display:block;font-size:15px;margin-bottom:2px;color:#ffc2d6}
+  .step span{font-size:14px;color:var(--muted)}
   .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600;color:#fff}
   .name-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
   .name-row label{font-weight:600}
-  .name-row input{flex:1;min-width:180px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:16px;background:#fff}
+  .name-row input{flex:1;min-width:180px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:16px;background:#1d0e16;color:var(--ink)}
   .start{display:inline-block;margin-top:18px;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:14px 22px;font-size:16px;font-weight:600}
 
   /* Progress */
-  .bar{position:sticky;top:0;z-index:20;background:rgba(246,243,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{position:sticky;top:0;z-index:20;background:rgba(29,14,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .bar .wrap{display:flex;align-items:center;gap:12px;padding:10px 16px}
   .progress{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
   .progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
   .bar small{font-weight:600;white-space:nowrap}
 
   /* Tiers */
-  h2.section{font-size:22px;margin:32px 0 6px}
+  h2.section{font-size:24px;margin:32px 0 6px;font-family:Georgia,'Times New Roman',serif;color:#ffd6e5}
   p.hint{margin:0 0 14px;color:var(--muted)}
   .tier{display:flex;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:10px;overflow:hidden;min-height:118px}
   .tier-label{width:96px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:700;text-align:center;padding:8px;font-size:13px}
   .tier-label .emo{font-size:28px;line-height:1.1}
   .tier-items{flex:1;display:flex;flex-wrap:wrap;gap:8px;padding:10px;align-content:flex-start}
-  .tier-items:empty::after{content:"Tap a look below, then choose this tier";color:#b3ada3;font-size:13px;align-self:center;padding:0 6px}
-  .tier-items.drop{background:#f0f6f1}
+  .tier-items:empty::after{content:"Tap a look below, then choose this tier";color:#8c6276;font-size:13px;align-self:center;padding:0 6px}
+  .tier-items.drop{background:#3a1b2b}
 
-  .thumb{position:relative;width:72px;height:96px;border-radius:10px;overflow:hidden;border:0;padding:0;background:#ddd;flex-shrink:0}
+  .thumb{position:relative;width:72px;height:96px;border-radius:10px;overflow:hidden;border:0;padding:0;background:#3a1b2b;flex-shrink:0}
   .thumb img{width:100%;height:100%;object-fit:cover}
   .thumb .num{position:absolute;left:4px;top:4px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:1px 5px}
 
@@ -62,28 +63,28 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column;transition:transform .15s}
   .card:active{transform:scale(.98)}
-  .card .ph{position:relative;aspect-ratio:3/4;background:#e9e4dc}
+  .card .ph{position:relative;aspect-ratio:3/4;background:#3a1b2b}
   .card .ph img{width:100%;height:100%;object-fit:cover}
   .card .num{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:2px 7px}
-  .card .owned{position:absolute;right:8px;top:8px;background:#fff;color:var(--accent);font-size:11px;font-weight:700;border-radius:8px;padding:2px 7px}
+  .card .owned{position:absolute;right:8px;top:8px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;border-radius:8px;padding:2px 7px}
   .card .meta{padding:10px 12px 12px}
-  .card .meta b{display:block;font-size:14px;line-height:1.3}
+  .card .meta b{display:block;font-size:14px;line-height:1.3;color:#ffd6e5}
   .card .meta span{font-size:12px;color:var(--muted)}
   .done-msg{display:none;text-align:center;padding:26px;background:var(--accent-soft);border-radius:var(--radius);font-weight:600}
 
   /* Finish */
   .finish{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:32px 0 60px}
-  .finish h2{margin:0 0 8px}
-  .finish textarea{width:100%;min-height:90px;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;resize:vertical}
+  .finish h2{margin:0 0 8px;font-family:Georgia,'Times New Roman',serif;color:#ffd6e5}
+  .finish textarea{width:100%;min-height:90px;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;resize:vertical;background:#1d0e16;color:var(--ink)}
   .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
   .btn{border:0;border-radius:12px;padding:14px 20px;font-weight:600;font-size:16px}
   .btn.primary{background:var(--accent);color:#fff}
   .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
-  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;transition:transform .3s;z-index:60;max-width:90vw;text-align:center}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--accent);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;transition:transform .3s;z-index:60;max-width:90vw;text-align:center}
   .toast.show{transform:translateX(-50%) translateY(0)}
 
   /* Viewer */
-  .viewer{position:fixed;inset:0;background:#0f0e0c;z-index:50;display:none;flex-direction:column}
+  .viewer{position:fixed;inset:0;background:#14080e;z-index:50;display:none;flex-direction:column}
   .viewer.open{display:flex}
   .v-top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;color:#fff}
   .v-top .count{font-weight:600;opacity:.8}
@@ -107,7 +108,7 @@
 <body>
 
 <header class="wrap hero">
-  <div class="wave">👋</div>
+  <div class="wave">🌸</div>
   <h1>Hey sisters, I need your help!</h1>
   <p class="lead">I'm upgrading my wardrobe, and nobody has a better eye (or more honest opinions) than you. Help me pick my new style.</p>
 </header>
@@ -161,7 +162,7 @@
   </section>
 </main>
 
-<footer>Made with love by your brother 🤍</footer>
+<footer>Made with love by your brother 🩷</footer>
 
 <div class="viewer" id="viewer" aria-modal="true" role="dialog">
   <div class="v-top">
