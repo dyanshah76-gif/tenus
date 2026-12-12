@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preload" as="image" href="img/cover.jpg">
 <title>Rate My Outfits 👕</title>
 <meta name="theme-color" content="#1d0e16">
 <meta name="description" content="Help your brother pick his new style: rate 21 outfits from best to worst.">
@@ -20,7 +21,7 @@
   button{font:inherit;cursor:pointer}
 
   /* Welcome */
-  .hero{padding:48px 0 28px;text-align:center}
+  .hero{padding:40px 0 10px;text-align:center}
   .hero .wave{font-size:48px;line-height:1}
   .hero h1{font-family:Georgia,'Times New Roman',serif;font-weight:600;font-size:clamp(30px,6.5vw,46px);margin:12px 0 8px;letter-spacing:-.01em;color:#ffd6e5}
   .hero p.lead{font-size:18px;color:var(--muted);max-width:620px;margin:0 auto}
@@ -116,6 +117,9 @@
   .done-emo{font-size:52px}
   .done-box h3{font-family:Georgia,'Times New Roman',serif;color:#ffd6e5;font-size:26px;margin:6px 0 16px}
   .done-later{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:14px}
+  .cover{width:100%;margin:26px auto 0;border-radius:20px;box-shadow:0 16px 40px rgba(0,0,0,.45);border:1px solid var(--line)}
+  .pic{width:100%;height:210px;object-fit:cover;border-radius:14px;margin-bottom:16px}
+  .done-img{width:150px;height:150px;object-fit:cover;border-radius:18px;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.4)}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 40px}
 </style>
 </head>
@@ -125,10 +129,12 @@
   <div class="wave">🌸</div>
   <h1>Hey sisters, I need your help!</h1>
   <p class="lead">I'm upgrading my wardrobe, and nobody has a better eye (or more honest opinions) than you. Help me pick my new style.</p>
+  <img class="cover" src="img/cover.jpg" alt="The clothes I bought: dark jeans, grey jeans, white cable-knit sweater, black t-shirt">
 </header>
 
 <main class="wrap">
   <section class="story">
+    <img class="pic" src="img/story.jpg" alt="">
     <h2>Quick story</h2>
     <p>I'm buying new clothes and want to know which <b>style</b> suits me best. Here are <b>21 outfit ideas</b> (AI pictures, face hidden). <b>✅</b> means I already have those clothes.</p>
     <p>Be honest: a ❌ helps me as much as a 🔥.</p>
@@ -163,6 +169,7 @@
   <div class="done-msg" id="doneMsg">🎉 All 21 rated! Send it to me just below 👇</div>
 
   <section class="finish" id="finish">
+    <img class="pic" src="img/send.jpg" alt="" loading="lazy">
     <h2>Last step 👇</h2>
     <button class="wa-btn" id="shareBtn"><span class="wa-ico">💬</span> Send it to me on WhatsApp</button>
     <textarea id="comment" placeholder="Advice for me? (optional)"></textarea>
@@ -194,7 +201,7 @@
 
 <div class="done" id="done">
   <div class="done-box">
-    <div class="done-emo">🎉</div>
+    <img class="done-img" src="img/thanks.jpg" alt="">
     <h3>All done, thank you!</h3>
     <button class="wa-btn" id="doneSend"><span class="wa-ico">💬</span> Send it to me on WhatsApp</button>
     <button class="done-later" id="doneLater">Look at my tier list first</button>
