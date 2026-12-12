@@ -102,6 +102,20 @@
   .v-tiers button.sel{outline:3px solid #fff;opacity:1}
   .v-unrank{display:block;margin:0 auto 6px;background:none;border:0;color:#fff;opacity:.6;font-size:13px;text-decoration:underline}
 
+  .wa-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;padding:18px 20px;font-size:19px;font-weight:800;color:#fff;background:#25D366;box-shadow:0 8px 24px rgba(37,211,102,.35);margin:6px 0 14px;animation:pulse 2.2s ease-in-out infinite}
+  .wa-ico{font-size:24px}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+  .btn.small{padding:10px 14px;font-size:14px}
+  .finish textarea{min-height:64px}
+  .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;border:0;border-radius:999px;padding:14px 20px;font-weight:800;font-size:16px;color:#fff;background:#25D366;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none}
+  .fab small{font-weight:600;opacity:.9;margin-left:4px}
+  .fab.show{display:block}
+  .done{position:fixed;inset:0;z-index:55;background:rgba(20,8,14,.88);display:none;align-items:center;justify-content:center;padding:20px}
+  .done.open{display:flex}
+  .done-box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 22px;max-width:420px;width:100%;text-align:center}
+  .done-emo{font-size:52px}
+  .done-box h3{font-family:Georgia,'Times New Roman',serif;color:#ffd6e5;font-size:26px;margin:6px 0 16px}
+  .done-later{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:14px}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 40px}
 </style>
 </head>
@@ -115,22 +129,19 @@
 
 <main class="wrap">
   <section class="story">
-    <h2>What's going on</h2>
-    <p>I want to dress better, so I've started buying clothes on Vinted: two pairs of Levi's jeans (dark blue and washed grey), a white cable-knit Tommy sweater and a black t-shirt. Before I spend more, I want to know which <b>style</b> actually suits me.</p>
-    <p>So here are <b>21 outfit ideas</b>. They're AI-generated pictures of a guy around my size (1.78 m), with the face cropped out on purpose. Looks marked <b>"✅ I have it"</b> are ones I can already wear with what I bought.</p>
-    <p>Be honest. A ❌ helps me just as much as a 🔥.</p>
+    <h2>Quick story</h2>
+    <p>I'm buying new clothes and want to know which <b>style</b> suits me best. Here are <b>21 outfit ideas</b> (AI pictures, face hidden). <b>✅</b> means I already have those clothes.</p>
+    <p>Be honest: a ❌ helps me as much as a 🔥.</p>
 
     <div class="steps">
-      <div class="step"><b>1. Tap a look</b><span>It opens big so you can see it properly. Swipe or use the arrows to go through them.</span></div>
-      <div class="step"><b>2. Pick a tier</b><span>Choose one of the 4 buttons under the picture. Changed your mind? Tap it again later.</span></div>
-      <div class="step"><b>3. Send it to me</b><span>When you're done, tap <b>"Send my ranking"</b> at the bottom and send it to me on WhatsApp.</span></div>
+      <div class="step"><b>1. Tap a look</b><span>See it big, swipe to the next.</span></div>
+      <div class="step"><b>2. Pick a tier</b><span>🔥 👍 😐 ❌</span></div>
+      <div class="step"><b>3. Send it to me</b><span>One tap, straight to my WhatsApp.</span></div>
     </div>
-
-    <div class="legend" id="legend"></div>
 
     <div class="name-row">
       <label for="name">Your name:</label>
-      <input id="name" type="text" placeholder="So I know whose ranking it is" autocomplete="given-name">
+      <input id="name" type="text" placeholder="So I know it's you" autocomplete="given-name">
     </div>
     <button class="start" id="startBtn">Start rating →</button>
   </section>
@@ -149,15 +160,15 @@
   <h2 class="section" id="poolTitle">Looks to rate</h2>
   <p class="hint">Tap a look to open it.</p>
   <div class="grid" id="pool"></div>
-  <div class="done-msg" id="doneMsg">🎉 All 21 rated! Scroll down to send me your ranking.</div>
+  <div class="done-msg" id="doneMsg">🎉 All 21 rated! Send it to me just below 👇</div>
 
   <section class="finish" id="finish">
-    <h2>Almost done!</h2>
-    <p class="hint">Any advice for me? (colours, what to avoid, what to buy next…)</p>
-    <textarea id="comment" placeholder="Optional, but I'd love to hear it 🙏"></textarea>
+    <h2>Last step 👇</h2>
+    <button class="wa-btn" id="shareBtn"><span class="wa-ico">💬</span> Send it to me on WhatsApp</button>
+    <textarea id="comment" placeholder="Advice for me? (optional)"></textarea>
     <div class="actions">
-      <button class="btn primary" id="shareBtn">📤 Send my ranking</button>
-      <button class="btn ghost" id="resetBtn">Start over</button>
+      <button class="btn ghost small" id="copyBtn">Copy instead</button>
+      <button class="btn ghost small" id="resetBtn">Start over</button>
     </div>
   </section>
 </main>
@@ -177,6 +188,17 @@
   <div class="v-info"><b id="vTitle"></b><p id="vDesc"></p></div>
   <div class="v-tiers" id="vTiers"></div>
   <button class="v-unrank" id="vUnrank">Remove from tier</button>
+</div>
+
+<button class="fab" id="fab">💬 Send to me <small id="fabCount"></small></button>
+
+<div class="done" id="done">
+  <div class="done-box">
+    <div class="done-emo">🎉</div>
+    <h3>All done, thank you!</h3>
+    <button class="wa-btn" id="doneSend"><span class="wa-ico">💬</span> Send it to me on WhatsApp</button>
+    <button class="done-later" id="doneLater">Look at my tier list first</button>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -222,7 +244,7 @@ const $ = id => document.getElementById(id);
 const tierById = id => TIERS.find(t=>t.id===id);
 
 // Legend
-$("legend").innerHTML = TIERS.map(t=>`<span class="chip" style="background:${t.color}">${t.emo} ${t.label}</span>`).join("");
+
 
 // Name / comment
 $("name").value = state.name || "";
@@ -259,6 +281,7 @@ function render(){
   $("progText").textContent = `${done} / ${LOOKS.length} rated`;
 
   document.querySelectorAll("[data-n]").forEach(el=>el.addEventListener("click",()=>openViewer(+el.dataset.n)));
+  if (typeof updateFab==="function") updateFab();
 }
 
 // Viewer
@@ -268,7 +291,7 @@ $("vTiers").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=
   state.ranks[cur] = b.dataset.tier; save(); render();
   const next = LOOKS.find(l=>l.n>cur && !state.ranks[l.n]) || LOOKS.find(l=>!state.ranks[l.n]);
   if (next) { showLook(next.n); }
-  else { closeViewer(); toast("🎉 All done! Now send me your ranking."); setTimeout(()=>$("finish").scrollIntoView({behavior:"smooth"}),300); }
+  else { closeViewer(); $("done").classList.add("open"); updateFab(); }
 }));
 $("vUnrank").addEventListener("click",()=>{ delete state.ranks[cur]; save(); render(); showLook(cur); });
 
@@ -284,8 +307,8 @@ function showLook(n){
   // preload neighbours
   [n+1,n-1].forEach(k=>{ if(LOOKS[k-1]) new Image().src = LOOKS[k-1].img; });
 }
-function openViewer(n){ showLook(n); $("viewer").classList.add("open"); document.body.style.overflow="hidden"; }
-function closeViewer(){ $("viewer").classList.remove("open"); document.body.style.overflow=""; }
+function openViewer(n){ showLook(n); $("viewer").classList.add("open"); document.body.style.overflow="hidden"; updateFab(); }
+function closeViewer(){ $("viewer").classList.remove("open"); document.body.style.overflow=""; updateFab(); }
 const step = d => showLook(((cur-1+d+LOOKS.length)%LOOKS.length)+1);
 $("vClose").addEventListener("click", closeViewer);
 $("vPrev").addEventListener("click", ()=>step(-1));
@@ -321,11 +344,17 @@ function buildText(){
   if ((state.comment||"").trim()) out += `\n💬 Advice: ${state.comment.trim()}\n`;
   return out;
 }
-$("shareBtn").addEventListener("click", async ()=>{
+const WA_NUMBER = "33618374498";
+function sendWhatsApp(){
+  const url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(buildText());
+  window.location.href = url;
+}
+$("shareBtn").addEventListener("click", sendWhatsApp);
+$("doneSend").addEventListener("click", sendWhatsApp);
+$("fab").addEventListener("click", ()=>$("finish").scrollIntoView({behavior:"smooth"}));
+$("doneLater").addEventListener("click", ()=>{ $("done").classList.remove("open"); updateFab(); setTimeout(()=>$("tiers").scrollIntoView({behavior:"smooth"}),200); });
+$("copyBtn").addEventListener("click", async ()=>{
   const text = buildText();
-  if (navigator.share) {
-    try { await navigator.share({title:"My outfit ranking", text}); return; } catch(e){ if (e.name==="AbortError") return; }
-  }
   try { await navigator.clipboard.writeText(text); toast("Copied! Paste it in WhatsApp 📋"); }
   catch(e){
     const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select();
@@ -333,6 +362,13 @@ $("shareBtn").addEventListener("click", async ()=>{
     ta.remove();
   }
 });
+let finishVisible = false;
+function updateFab(){
+  const done = Object.keys(state.ranks).length;
+  $("fab").classList.toggle("show", done>0 && !finishVisible && !$("viewer").classList.contains("open") && !$("done").classList.contains("open"));
+  $("fabCount").textContent = `(${done}/${LOOKS.length})`;
+}
+new IntersectionObserver(es=>{ finishVisible = es[0].isIntersecting; updateFab(); }).observe($("finish"));
 let resetArmed = false;
 $("resetBtn").addEventListener("click", ()=>{
   if (!Object.keys(state.ranks).length) return;
